@@ -643,7 +643,7 @@ document.querySelectorAll('.wk-grid').forEach(grid=>{
     card.querySelector('.wk-panel').insertAdjacentElement('beforebegin',a);
   });
   const cells=[...track.children], N=cells.length;
-  let idx=0, offsets=[], drag=null, suppress=false, hovering=false, timer=null, resume=null;
+  let idx=0, offsets=[], drag=null, suppress=false, hovering=false, timer=null, resume=null, visible=false;
 
   function measure(){
     offsets=cells.map(c=>(scene.clientWidth/2)-(c.offsetLeft+c.offsetWidth/2));
@@ -667,7 +667,7 @@ document.querySelectorAll('.wk-grid').forEach(grid=>{
     if(REDUCE_MOTION)return;
     clearInterval(timer);
     timer=setInterval(()=>{
-      if(hovering||document.hidden||document.querySelector('.stage2 .wk.open'))return;
+      if(!visible||hovering||document.hidden||document.querySelector('.stage2 .wk.open'))return;
       setIdx(idx+1);
     },4200);
   }
@@ -710,6 +710,9 @@ document.querySelectorAll('.wk-grid').forEach(grid=>{
   hint.className='wheel-hint';
   hint.textContent='اسحب، ودوس على العينة تشوفها جوه الصفحة';
   wrap.insertAdjacentElement('afterend',hint);
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(es=>{visible=es[0].isIntersecting},{threshold:.25}).observe(wrap);
+  }else{visible=true}
   requestAnimationFrame(()=>{measure();setIdx(0,false);tick()});
 });
 });

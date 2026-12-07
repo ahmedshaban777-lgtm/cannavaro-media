@@ -631,12 +631,6 @@ document.querySelectorAll('.wk-grid').forEach(grid=>{
       (tagEl?'<span class="btag'+(isDesign?' design':'')+'">'+tagEl.textContent+'</span>':'');
     track.appendChild(cell);
     dotsEl.appendChild(document.createElement('i'));
-    if(tagEl){
-      const s=document.createElement('span');
-      s.className='st-tag'+(isDesign?' design':'');
-      s.textContent=tagEl.textContent;
-      card.querySelector('.wk-b').prepend(s);
-    }
     const a=document.createElement('a');
     a.className='wk-ext';a.href=card.dataset.src;a.target='_blank';a.rel='noopener';
     a.textContent='افتح في تاب ↗';

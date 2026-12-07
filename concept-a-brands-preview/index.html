@@ -324,20 +324,47 @@ html[data-theme="dark"] #themeToggle .ic-moon{display:none}
 .brands{padding:clamp(34px,6vh,58px) clamp(16px,4vw,64px);text-align:center;background:rgba(255,255,255,.5)}
 html[data-theme="dark"] .brands{background:rgba(255,246,236,.035)}
 .brands-head h2{text-wrap:balance;font-size:clamp(18px,2.6vw,28px);font-weight:900;line-height:1.4}
-.brands-head h2 i{font-style:normal;background:linear-gradient(transparent 50%,var(--lav) 50%);padding:0 6px}
-.brands-row{display:flex;align-items:center;justify-content:center;gap:clamp(22px,4.2vw,72px);flex-wrap:wrap;margin-top:clamp(22px,3.6vh,36px);max-width:1180px;margin-inline:auto}
-.brands-row img{display:block;height:auto;object-fit:contain;transition:transform .25s}
-.brands-row .b-ms{filter:brightness(.7) saturate(1.35)}
-html[data-theme="dark"] .brands-row .b-ald,html[data-theme="dark"] .brands-row .b-mw{filter:brightness(0) invert(1);opacity:.92}
-html[data-theme="dark"] .brands-row .b-ms{filter:brightness(1.12) saturate(1.1)}
+.brands-head h2 i{font-style:normal;color:var(--orange)}
+.brand-rows{max-width:1080px;margin:clamp(18px,3.2vh,30px) auto 0;display:flex;flex-direction:column;gap:clamp(12px,2vh,18px)}
+.brow{padding:clamp(12px,2vh,18px) clamp(12px,2.2vw,20px);border:2px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:3px 3px 0 var(--shadow)}
+.brow-lab{display:block;font-size:11px;font-weight:900;color:var(--muted);text-align:center;margin-bottom:10px}
+.brow-logos{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;align-items:center}
+@media(min-width:760px){.brow-logos{grid-template-columns:repeat(4,1fr);gap:12px}}
+.bcell{display:flex;align-items:center;justify-content:center;min-height:58px;padding:9px 10px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(244,239,230,.14);text-decoration:none;transition:transform .2s}
+html[data-theme="light"] .bcell{background:rgba(11,11,16,.04);border-color:rgba(11,11,16,.1)}
+a.bcell:hover{transform:translateY(-2px)}
+.bcell img{max-height:24px;max-width:100%;width:auto;object-fit:contain;display:block}
+.bcell.b-icon img{max-height:30px}
+.bword{font-weight:900;font-size:clamp(14px,1.8vw,17px);color:var(--text);text-align:center;line-height:1.3;letter-spacing:.2px}
+@media(min-width:760px){
+.bcell{min-height:74px}
+.bcell img{max-height:30px}
+.bcell.b-icon img{max-height:40px}
+.bword{font-size:17px}
+}
+.bplate{display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;padding:7px 9px;background:#fff;border-radius:9px}
+html[data-theme="light"] .bplate{box-shadow:inset 0 0 0 1px rgba(11,11,16,.14)}
+.bplate img{max-height:44px;max-width:100%;width:auto;object-fit:contain;display:block}
+.bplate .bword{color:#15151b;font-size:15px;white-space:nowrap}
+.bplate.swm-col{flex-direction:column;gap:3px;padding:6px 8px}
+.bplate.swm-col .swm{max-height:26px;max-width:80%;flex:0 0 auto;display:block}
+.bplate.swm-col .bword{font-size:12.5px;line-height:1.1;white-space:nowrap}
+@media(min-width:760px){
+.bplate.swm-col .swm{max-height:34px}
+.bplate.swm-col .bword{font-size:13.5px}
+}
+@media(min-width:760px){
+.bplate{min-height:66px}
+.bplate img{max-height:52px}
+.bplate .bword{font-size:17px}
+}
+
 .b-pp-d{display:none!important}html[data-theme="dark"] .b-pp-l{display:none!important}html[data-theme="dark"] .b-pp-d{display:block!important}
-.brands-row img:hover{transform:translateY(-3px)}
-.brands-row .b-ald{width:clamp(36px,4vw,48px)}
-.brands-row .b-ms{width:clamp(120px,13.5vw,176px)}
-.brands-row .b-mw{width:clamp(104px,12vw,160px)}
-.brands-row .b-pp{width:clamp(120px,13.5vw,184px)}
-html[data-theme="dark"] .brands-head h2 i{background:linear-gradient(transparent 50%,#8E72FF 50%)}
-@media(max-width:700px){.brands-row{gap:26px 34px;max-width:290px}.brands-row .b-ald{width:36px}.brands-row .b-ms{width:112px}.brands-row .b-mw{width:100px}.brands-row .b-pp{width:114px}}
+html[data-theme="dark"] .b-ald,html[data-theme="dark"] .b-mw{filter:brightness(0) invert(1);opacity:.94}
+html[data-theme="dark"] .b-ms{filter:brightness(1.1) saturate(1.1)}
+html[data-theme="light"] .b-ms{filter:brightness(.5) saturate(1.5)}
+
+
 
 /* illustration entrance: window, phone, camera, megaphone one after another, then calm settle */
 .illo svg .f1,.illo svg .f2,.illo svg .f3,.illo svg .f4{animation:none}
@@ -386,50 +413,90 @@ html:not([data-theme="dark"]) .hero-bg path:nth-of-type(4){stroke:rgba(255,110,1
 }
 </style>
 <style>
-.work{padding:64px 18px;max-width:1060px;margin:0 auto}
-.wk-filters{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:4px 0 22px}
-.wf{font:inherit;font-weight:800;font-size:14px;padding:8px 14px;border-radius:999px;border:2px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer}
-.wf.on{background:var(--orange);color:#141414}
-.wk-grid{display:grid;grid-template-columns:1fr;gap:16px}
-@media(min-width:640px){.wk-grid{grid-template-columns:repeat(2,1fr)}}
-@media(min-width:980px){.wk-grid{grid-template-columns:repeat(3,1fr);gap:18px}}
-.wk{font:inherit;text-align:right;color:var(--text);background:var(--surface);border:2px solid var(--line);border-radius:18px;box-shadow:4px 4px 0 var(--shadow);padding:9px;cursor:pointer;display:flex;flex-direction:column;gap:9px;transition:transform .2s}
-.wk:hover{transform:translateY(-3px)}
-.wk[hidden]{display:none}
+/* ===== WORK ===== */
+.work{padding:clamp(56px,9vh,92px) clamp(14px,4vw,28px);max-width:1080px;margin:0 auto}
+.wgroup + .wgroup{margin-top:clamp(34px,5.5vh,56px)}
+.wgroup-head{display:flex;align-items:center;gap:10px;margin:0 0 16px;padding:0 2px 12px;border-bottom:2px solid var(--line)}
+.wgroup-head .wg-dot{width:9px;height:9px;border-radius:50%;background:var(--orange);flex:0 0 auto;box-shadow:0 0 0 4px rgba(255,77,0,.16)}
+.wgroup-head h3{font-size:clamp(18px,2.4vw,22px);font-weight:900;line-height:1.35;margin:0}
+.wgroup-head .wg-n{font-size:12px;font-weight:800;color:var(--muted);margin-inline-start:auto;white-space:nowrap}
+.wk-grid{display:grid;grid-template-columns:1fr;gap:16px;align-items:stretch}
+@media(min-width:660px){.wk-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){.wk-grid{grid-template-columns:repeat(3,1fr);gap:18px}}
+.wk{display:flex;flex-direction:column;background:var(--surface);border:2px solid var(--line);border-radius:18px;box-shadow:4px 4px 0 var(--shadow);overflow:hidden;transition:box-shadow .2s}
+.wk.open{grid-column:1/-1;box-shadow:6px 6px 0 var(--shadow)}
+.wk.open .wk-hit{display:none}
+.wk-hit{display:flex;flex:1;flex-direction:column;gap:10px;width:100%;font:inherit;text-align:right;color:var(--text);background:none;border:0;padding:10px;cursor:pointer}
+.wk-hit:focus-visible{outline:3px solid var(--orange);outline-offset:-3px;border-radius:16px}
 .wk-im{position:relative;display:block;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:#101018}
 .wk-im img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
-.wk[data-k=img] .wk-im img{object-fit:contain}
-.wk-play{position:absolute;inset:auto auto 8px 8px;width:36px;height:36px;border-radius:50%;background:var(--orange);color:#141414;display:flex;align-items:center;justify-content:center;font-size:14px;border:2px solid #141414}
-.wk-tag{position:absolute;top:8px;left:8px;background:rgba(11,11,16,.82);color:#F4EFE6;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;border:1px solid rgba(244,239,230,.35)}
-.wk-b{display:flex;flex:1;flex-direction:column;gap:3px;padding:1px 5px 0}
-.wk-b b{font-size:18px;font-weight:800;line-height:1.4}
-.wk-b i{font-style:normal;display:block;font-size:13px;line-height:1.65;color:var(--muted);font-weight:600}
-.wk-go{display:block;text-align:center;background:var(--orange);color:#141414;font-weight:800;font-size:15px;padding:10px;border-radius:11px;border:2px solid #141414;box-shadow:2px 2px 0 var(--shadow);transition:filter .2s}
-.wk:hover .wk-go{filter:brightness(1.08)}
-@media(max-width:430px){.wf{font-size:13px;padding:7px 11px}.wk-filters{gap:6px}}
-.wk-ov{position:fixed;inset:0;z-index:999;background:#0b0b10;display:flex;flex-direction:column}
-.wk-ov[hidden]{display:none}
-.wk-bar{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#16171F;color:#F4EFE6;border-bottom:2px solid var(--orange)}
-.wk-bar b{flex:1;font-size:16px}
-.wk-bar a{color:#141414;background:var(--yellow);font-weight:800;font-size:13px;padding:7px 12px;border-radius:999px;text-decoration:none;white-space:nowrap}
-.wk-x{font:inherit;width:38px;height:38px;border-radius:50%;border:2px solid #F4EFE6;background:transparent;color:#F4EFE6;font-size:16px;cursor:pointer}
-.wk-stage{flex:1;position:relative;display:flex;align-items:center;justify-content:center;min-height:0;background:#000}
-.wk-stage iframe{width:100%;height:100%;border:0;background:#fff}
-.wk-stage video,.wk-stage img{max-width:100%;max-height:100%}
-.wk-aud{width:min(520px,88%);background:#16171F;border:2px solid var(--orange);border-radius:18px;padding:22px 18px;display:flex;flex-direction:column;gap:14px;color:#F4EFE6}
-.wk-aud b{font-size:20px}.wk-aud audio{width:100%}.wk-aud span{font-size:13px;color:#B9B4AC}
-.wk-load{position:absolute;inset:0;z-index:1;display:flex;align-items:center;justify-content:center;background:#0b0b10;color:#F4EFE6;font-weight:700;font-size:15px;letter-spacing:.3px}
+.wk[data-k=img] .wk-im img{object-fit:contain;padding:14px;background:#0e0e14}
+.wk-play{position:absolute;inset:auto auto 10px 10px;width:38px;height:38px;border-radius:50%;background:var(--orange);color:#141414;display:flex;align-items:center;justify-content:center;font-size:14px;border:2px solid #141414}
+.wk-tag{position:absolute;top:10px;left:10px;background:rgba(11,11,16,.86);color:#F4EFE6;font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;border:1px solid rgba(244,239,230,.3)}
+.wk-b{display:flex;flex:1;flex-direction:column;gap:4px;padding:0 6px}
+.wk-b b{font-size:17px;font-weight:800;line-height:1.45}
+.wk-b i{font-style:normal;font-size:13px;line-height:1.7;color:var(--muted);font-weight:600}
+.wk-go{display:flex;align-items:center;justify-content:center;min-height:44px;margin:2px 6px 4px;background:var(--orange);color:#141414;font-weight:800;font-size:15px;border-radius:12px;border:2px solid #141414;box-shadow:2px 2px 0 var(--shadow);transition:filter .2s}
+.wk-hit:hover .wk-go{filter:brightness(1.07)}
+.wk-panel{display:none}
+.wk-pbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 2px 2px}
+.wk-pbar b{font-size:16px;font-weight:800}
+.wk.open .wk-panel{display:block;padding:12px}
+.wk-panel-in{padding-top:12px;display:flex;flex-direction:column;gap:12px}
+.wk-frame{position:relative;width:100%;aspect-ratio:4/5;border-radius:12px;overflow:hidden;background:#0b0b10;border:2px solid var(--line)}
+@media(min-width:660px){.wk-frame{aspect-ratio:auto;height:min(64vh,540px)}}
+.wk-frame iframe{width:100%;height:100%;border:0;background:#fff;display:block}
+.wk-load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#0b0b10;color:#F4EFE6;font-weight:700;font-size:14px}
+.wk-aud{display:flex;flex-direction:column;gap:12px;background:#14141b;border:2px solid var(--line);border-radius:12px;padding:14px}
+.wk-aud audio{width:100%}
+.wk-aud .aud-top{display:flex;align-items:baseline;gap:10px;color:#F4EFE6;flex-wrap:wrap}
+.wk-aud .aud-top b{font-size:15px;font-weight:800}
+.wk-aud .aud-top span{font-size:12px;color:#B9B4AC}
+.wk-vid{width:100%;max-height:min(64vh,540px);border-radius:12px;display:block;background:#000}
+.wk-img{width:100%;max-height:min(64vh,540px);object-fit:contain;border-radius:12px;display:block;background:#0e0e14}
+.wk-close{align-self:flex-start;font:inherit;font-weight:800;font-size:13px;color:var(--text);background:var(--surface);border:2px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer}
+
 </style>
 <script>addEventListener('DOMContentLoaded',()=>{
-const ov=document.getElementById('wkOv'),st=document.getElementById('wkS'),tt=document.getElementById('wkT'),aa=document.getElementById('wkA');
-document.querySelectorAll('.wf').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.wf').forEach(x=>x.classList.toggle('on',x===b));const f=b.dataset.f;const vis=[...document.querySelectorAll('.wk')].filter(c=>!(c.hidden=!(f==='all'||c.dataset.c===f)));const em=document.getElementById('wkEmpty');if(em)em.hidden=vis.length>0}));
-const close=()=>{ov.hidden=true;st.innerHTML='';document.body.style.overflow=''};
-document.querySelectorAll('.wk').forEach(c=>c.addEventListener('click',()=>{const k=c.dataset.k,src=c.dataset.src;tt.textContent=c.dataset.t;
-if(k==='site'){st.innerHTML='<div class="wk-load">بيتحمّل…</div><iframe loading="lazy" referrerpolicy="no-referrer"></iframe>';const fr=st.querySelector('iframe');fr.addEventListener('load',()=>{const l=st.querySelector('.wk-load');if(l)l.remove()});fr.src=src;aa.href=src;aa.hidden=false}
-else if(k==='video'){st.innerHTML='<video controls autoplay playsinline></video>';st.firstChild.src=src;aa.hidden=true}else if(k==='audio'){st.innerHTML='<div class="wk-aud"><b></b><audio controls autoplay></audio><span>عينات صوتية من شغل حقيقي.</span></div>';st.querySelector('.wk-aud b').textContent=c.dataset.t;st.querySelector('audio').src=src;aa.hidden=true}
-else{st.innerHTML='<img alt="">';st.firstChild.src=src;aa.hidden=true}
-ov.hidden=false;document.body.style.overflow='hidden'}));
-document.getElementById('wkX').addEventListener('click',close);addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+const cards=[...document.querySelectorAll('.wk')];
+function closeCard(c){
+  if(!c.classList.contains('open'))return;
+  c.classList.remove('open');
+  const hit=c.querySelector('.wk-hit'),p=c.querySelector('.wk-panel');
+  hit.setAttribute('aria-expanded','false');
+  c.querySelector('.wk-go').textContent='\u0634\u0648\u0641 \u0627\u0644\u0634\u063a\u0644';
+  p.querySelectorAll('audio,video').forEach(m=>{try{m.pause()}catch(e){}});
+  p.innerHTML='';
+}
+function closeAll(except){cards.forEach(c=>{if(c!==except)closeCard(c)})}
+cards.forEach(card=>{
+  const hit=card.querySelector('.wk-hit'),panel=card.querySelector('.wk-panel');
+  const k=card.dataset.k,src=card.dataset.src,t=card.dataset.t;
+  function build(){
+    let html='';
+    if(k==='site')html='<div class="wk-frame"><div class="wk-load">\u0628يتحم\u0651ل\u2026</div><iframe title="'+t+'" loading="lazy" referrerpolicy="no-referrer"></iframe></div>';
+    else if(k==='video')html='<video class="wk-vid" controls playsinline preload="metadata"></video>';
+    else if(k==='audio')html='<div class="wk-aud"><div class="aud-top"><b>'+t+'</b><span>\u0639\u064a\u0646\u0627ت \u0635وتية \u0645ن \u0634غ\u0644 \u062d\u0642\u064a\u0642\u064a</span></div><audio controls preload="metadata"></audio></div>';
+    else html='<img class="wk-img" alt="'+t+'">';
+    panel.innerHTML='<div class="wk-panel-in"><div class="wk-pbar"><b>'+t+'</b><button type="button" class="wk-close">\u2715 \u0627\u0642\u0641\u0644</button></div>'+html+'</div>';
+    const fr=panel.querySelector('iframe');
+    if(fr){fr.addEventListener('load',()=>{const l=panel.querySelector('.wk-load');if(l)l.remove()});fr.src=src}
+    const v=panel.querySelector('video');if(v){v.src=src;v.play().catch(()=>{})}
+    const au=panel.querySelector('audio');if(au){au.src=src;au.play().catch(()=>{})}
+    const im=panel.querySelector('.wk-img');if(im)im.src=src;
+    panel.querySelector('.wk-close').addEventListener('click',()=>closeCard(card));
+  }
+  hit.addEventListener('click',()=>{
+    if(card.classList.contains('open')){closeCard(card);return}
+    closeAll(card);
+    build();
+    card.classList.add('open');
+    hit.setAttribute('aria-expanded','true');
+    card.querySelector('.wk-go').textContent='\u0627\u0642\u0641\u0644 \u0627\u0644\u0639\u064a\u0646\u0629';
+    setTimeout(()=>card.scrollIntoView({behavior:'smooth',block:'start'}),80);
+  });
+});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeAll(null)});
 });</script>
 </head>
 <body>
@@ -566,14 +633,7 @@ rvices">الخدمات</a><a class="nav-cta" href="#contact">تواصل معنا
   </div>
   </div>
 
-  <div class="marquee" dir="ltr">
-    <div class="marquee-track">
-      <span>مواقع ومتاجر</span><span class="s1">✦</span><span>إنتاج محتوى</span><span class="s2">✦</span><span>هوية بصرية</span><span class="s3">✦</span><span>تعليق صوتي</span><span class="s4">✦</span><span>حملات ممولة</span><span class="s1">✦</span><span>سوشيال ميديا</span><span class="s2">✦</span><span>سيو وتحليلات</span><span class="s3">✦</span>
-      <span>مواقع ومتاجر</span><span class="s4">✦</span><span>إنتاج محتوى
-</span><span class="s1">✦</span><span>هوية بصرية</span><span class="s2">✦</span><span>تعليق صوتي</span><span class="s3">✦</span><span>حملات ممولة</span><span class="s4">✦</span><span>سوشيال ميديا</span><span class="s1">✦</span><span>سيو وتحليلات</span><span class="s2">✦</span>
-    </div>
-  </div>
-</header>
+  </header>
 
 <section class="services" id="services">
   <div class="sec-head rv">
@@ -681,12 +741,10 @@ rvices">الخدمات</a><a class="nav-cta" href="#contact">تواصل معنا
   </div>
 </section>
 <section class="work" id="work">
-<div class="sec-head"><h2 class="sec-title">عينات من أعمالنا <span class="latin" dir="ltr">WORK</span></h2><p class="sec-note">اضغط على أي شغل تشوفه كامل.</p></div>
-<div class="wk-filters" role="tablist"><button type="button" class="wf on" data-f="all">الكل</button><button type="button" class="wf" data-f="web">مواقع</button><button type="button" class="wf" data-f="shop">متاجر</button><button type="button" class="wf" data-f="voice">صوت</button><button type="button" class="wf" data-f="id">هوية</button></div>
-<div class="wk-grid"><button type="button" class="wk" data-c="web" data-k="site" data-src="https://ahmedshaban.lovable.app" data-t="موقع معلق صوتي"><span class="wk-im"><img src="samples/portfolio.jpg" alt="" loading="lazy"></span><span class="wk-b"><b>موقع معلق صوتي</b><i>موقع معلق صوتي: عينات صوتية، الباقات، ومونتاج الفيديو.</i><i>اللي بيعرض شغلي لأي عميل جديد.</i></span><span class="wk-go">شوف الشغل</span></button><button type="button" class="wk" data-c="web" data-k="site" data-src="https://ahmedshaban777-lgtm.github.io/nabd-demos/restaurant/" data-t="منيو مطعم"><span class="wk-im"><img src="samples/restaurant.jpg" alt="" loading="lazy"></span><span class="wk-b"><b>منيو مطعم</b><i>نموذج تجريبي لمنيو مطعم مشويات.</i><i>الأصناف بالصور، والطلب بيتم على واتساب.</i></span><span class="wk-go">شوف الشغل</span></button><button type="button" class="wk" data-c="web" data-k="site" data-src="https://ahmedshaban777-lgtm.github.io/nabd-demos/teacher/" data-t="موقع مدرس"><span class="wk-im"><img src="samples/teacher.jpg" alt="" loading="lazy"></span><span class="wk-b"><b>موقع مدرس</b><i>نموذج تجريبي لموقع مدرس علوم.</i><i>الحصص والملازم وطرق التواصل في صفحة واحدة.</i></span><span class="wk-go">شوف الشغل</span></button><button type="button" class="wk" data-c="web" data-k="site" data-src="https://ahmedshaban777-lgtm.github.io/clinic-demo/" data-t="عيادة"><span class="wk-im"><img src="samples/clinic.jpg" alt="" loading="lazy"></span><span class="wk-b"><b>عيادة</b><i>نموذج تجريبي لموقع عيادة.</i><i>الخدمات وحجز المواعيد من غير مكالمات.</i></span><span class="wk-go">شوف الشغل</span></button><button type="button" class="wk" data-c="web" data-k="site" data-src="https://ahmedshaban777-lgtm.github.io/pharmacy-demo/" data-t="صيدلية"><span class="wk-im"><img src="samples/pharmacy.jpg" alt="" loading="lazy"></span><span class="wk-b"><b>صيدلية</b><i>نموذج تجريبي لموقع صيدلية.</i><i>أقسام المنتجات وطلب الدليفري.</i></span><span class="wk-go">شوف الشغل</span></button><button type="button" class="wk" data-c="shop" data-k="site" data-src="https://vitalia-eg.lovable.app/" data-t="فيتاليا"><span class="wk-im"><img src="samples/vitalia.jpg" alt="" loading="lazy"></span><span class="wk-b"><b>فيتاليا</b><i>الموقع الحقيقي لفيتاليا.</i><i>مستحضرات تجميل ومستلزمات طبية، مفتوح للعملاء.</i></span><span class="wk-go">شوف الشغل</span></button><button type="button" class="wk" data-c="shop" data-k="site" data-src="https://ahmedshaban777-lgtm.github.io/shop-demo/" data-t="متجر أونلاين"><span class="wk-im"><img src="samples/shop.jpg" alt="" loading="lazy"></span><span class="wk-b"><b>متجر أونلاين</b><i>نموذج تجريبي لمتجر إلكترونيات.</i><i>سلة وشراء وشحن ودفع عند الاستلام.</i></span><span class="wk-go">شوف الشغل</span></button><button type="button" class="wk" data-c="shop" data-k="site" data-src="https://ahmedshaban777-lgtm.github.io/nabd-demos/grills/" data-t="منيو مشويات"><span class="wk-im"><img src="samples/grills.jpg" alt="" loading="lazy"></span><span class="wk-b"><b>منيو مشويات</b><i>نموذج تجريبي لمنيو مشويات.</i><i>الأصناف والأسعار وزر الطلب على واتساب.</i></span><span class="wk-go">شوف الشغل</span></button><button type="button" class="wk" data-c="voice" data-k="audio" data-src="samples/kawkab.mp3" data-t="كوكب أطفالي"><span class="wk-im"><img src="samples/kawkab.jpg" alt="" loading="lazy"><span class=wk-play>▶</span><span class="wk-tag">صوت</span></span><span class="wk-b"><b>كوكب أطفالي</b><i>عينة صوتية بصوتي لصالح كوكب أطفالي.</i><i>ملف صوت، دقيقة و29 ثانية.</i></span><span class="wk-go">شوف الشغل</span></button><button type="button" class="wk" data-c="voice" data-k="audio" data-src="samples/wanas.mp3" data-t="ونس"><span class="wk-im"><img src="samples/wanas.jpg" alt="" loading="lazy"><span class=wk-play>▶</span><span class="wk-tag">صوت</span></span><span class="wk-b"><b>ونس</b><i>عينة صوتية بصوتي لصالح ونس.</i><i>ملف صوت، 59 ثانية.</i></span><span class="wk-go">شوف الشغل</span></button><button type="button" class="wk" data-c="voice" data-k="video" data-src="samples/ad-orange-travel-web.mp4" data-t="أورانج ترافيل"><span class="wk-im"><img src="samples/orange.jpg" alt="" loading="lazy"><span class=wk-play>▶</span><span class="wk-tag">فيديو</span></span><span class="wk-b"><b>أورانج ترافيل</b><i>إعلان أورانج ترافيل بصوتي.</i><i>العينة الموجودة فيديو، مش ملف صوت لوحده.</i></span><span class="wk-go">شوف الشغل</span></button><button type="button" class="wk" data-c="voice" data-k="video" data-src="samples/ad-golden-sword-web.mp4" data-t="السيف الذهبي"><span class="wk-im"><img src="samples/sword.jpg" alt="" loading="lazy"><span class=wk-play>▶</span><span class="wk-tag">فيديو</span></span><span class="wk-b"><b>السيف الذهبي</b><i>إعلان السيف الذهبي للشحن الدولي بصوتي.</i><i>العينة الموجودة فيديو، مش ملف صوت لوحده.</i></span><span class="wk-go">شوف الشغل</span></button><button type="button" class="wk" data-c="id" data-k="img" data-src="samples/mascot.png" data-t="شخصية كانافارو"><span class="wk-im"><img src="samples/mascot.png" alt="" loading="lazy"></span><span class="wk-b"><b>شخصية كانافارو</b><i>ماسكوت كانافارو، شخصية البراند.</i><i>مرسومة مخصوص على البرتقالي والأسود.</i></span><span class="wk-go">شوف الشغل</span></button></div>
-<div class="wk-ov" id="wkOv" hidden><div class="wk-bar"><button type="button" class="wk-x" id="wkX" aria-label="إغلاق">✕</button><b id="wkT"></b><a id="wkA" target="_blank" rel="noopener">افتح في صفحة جديدة ↗</a></div><div class="wk-stage" id="wkS"></div></div>
-
-
+<div class="sec-head"><h2 class="sec-title">عينات من أعمالنا <span class="latin" dir="ltr">WORK</span></h2><p class="sec-note">اختار أي شغل تشوفه كامل جوه الصفحة، من غير ما تسيب مكانك.</p></div>
+<div class="wgroup"><div class="wgroup-head"><i class="wg-dot"></i><h3>شغل حقيقي لعلامات</h3><span class="wg-n">5 أعمال</span></div><div class="wk-grid"><article class="wk" data-k="site" data-src="https://vitalia-eg.lovable.app/" data-t="فيتاليا"><button type="button" class="wk-hit" aria-expanded="false"><span class="wk-im"><img src="samples/vitalia.jpg" alt="فيتاليا" loading="lazy"><span class="wk-tag">موقع حقيقي</span></span><span class="wk-b"><b>فيتاليا</b><i>متجر مستحضرات تجميل ومستلزمات طبية شغال للعملاء.</i><i>كتالوج بالمقاسات والأسعار، والطلب على واتساب.</i></span><span class="wk-go">شوف الشغل</span></button><div class="wk-panel"></div></article><article class="wk" data-k="audio" data-src="samples/kawkab.mp3" data-t="كوكب أطفالي"><button type="button" class="wk-hit" aria-expanded="false"><span class="wk-im"><img src="samples/kawkab.jpg" alt="كوكب أطفالي" loading="lazy"><span class="wk-play">▶</span><span class="wk-tag">صوت</span></span><span class="wk-b"><b>كوكب أطفالي</b><i>تعليق صوتي لإعلان كوكب أطفالي.</i><i>تسجيل كامل، دقيقة و29 ثانية.</i></span><span class="wk-go">شوف الشغل</span></button><div class="wk-panel"></div></article><article class="wk" data-k="audio" data-src="samples/wanas.mp3" data-t="ونس"><button type="button" class="wk-hit" aria-expanded="false"><span class="wk-im"><img src="samples/wanas.jpg" alt="ونس" loading="lazy"><span class="wk-play">▶</span><span class="wk-tag">صوت</span></span><span class="wk-b"><b>ونس</b><i>تعليق صوتي لمحتوى ونس.</i><i>تسجيل كامل، 59 ثانية.</i></span><span class="wk-go">شوف الشغل</span></button><div class="wk-panel"></div></article><article class="wk" data-k="video" data-src="samples/ad-orange-travel-web.mp4" data-t="أورانج ترافيل"><button type="button" class="wk-hit" aria-expanded="false"><span class="wk-im"><img src="samples/orange.jpg" alt="أورانج ترافيل" loading="lazy"><span class="wk-play">▶</span><span class="wk-tag">فيديو</span></span><span class="wk-b"><b>أورانج ترافيل</b><i>إعلان أورانج ترافيل للسياحة بصوتي.</i><i>فيديو مدته 45 ثانية.</i></span><span class="wk-go">شوف الشغل</span></button><div class="wk-panel"></div></article><article class="wk" data-k="video" data-src="samples/ad-golden-sword-web.mp4" data-t="السيف الذهبي"><button type="button" class="wk-hit" aria-expanded="false"><span class="wk-im"><img src="samples/sword.jpg" alt="السيف الذهبي" loading="lazy"><span class="wk-play">▶</span><span class="wk-tag">فيديو</span></span><span class="wk-b"><b>السيف الذهبي</b><i>إعلان السيف الذهبي بصوتي.</i><i>فيديو مدته 36 ثانية.</i></span><span class="wk-go">شوف الشغل</span></button><div class="wk-panel"></div></article></div></div>
+<div class="wgroup"><div class="wgroup-head"><i class="wg-dot"></i><h3>مواقع وهويات من تصميمنا</h3><span class="wg-n">8 أعمال</span></div><div class="wk-grid"><article class="wk" data-k="site" data-src="https://ahmedshaban.lovable.app" data-t="موقع معلق صوتي"><button type="button" class="wk-hit" aria-expanded="false"><span class="wk-im"><img src="samples/portfolio.jpg" alt="موقع معلق صوتي" loading="lazy"><span class="wk-tag">من تصميمنا</span></span><span class="wk-b"><b>موقع معلق صوتي</b><i>موقع يعرض العينات الصوتية والباقات.</i><i>وكل أعمال المونتاج في مكان واحد.</i></span><span class="wk-go">شوف الشغل</span></button><div class="wk-panel"></div></article><article class="wk" data-k="site" data-src="https://ahmedshaban777-lgtm.github.io/nabd-demos/restaurant/" data-t="منيو مطعم"><button type="button" class="wk-hit" aria-expanded="false"><span class="wk-im"><img src="samples/restaurant.jpg" alt="منيو مطعم" loading="lazy"><span class="wk-tag">من تصميمنا</span></span><span class="wk-b"><b>منيو مطعم</b><i>منيو مطعم مشويات بالأصناف والصور.</i><i>الطلب بيتم على واتساب مباشرة.</i></span><span class="wk-go">شوف الشغل</span></button><div class="wk-panel"></div></article><article class="wk" data-k="site" data-src="https://ahmedshaban777-lgtm.github.io/nabd-demos/teacher/" data-t="موقع مدرس"><button type="button" class="wk-hit" aria-expanded="false"><span class="wk-im"><img src="samples/teacher.jpg" alt="موقع مدرس" loading="lazy"><span class="wk-tag">من تصميمنا</span></span><span class="wk-b"><b>موقع مدرس</b><i>موقع مدرس علوم.</i><i>الحصص والملازم وطرق التواصل في صفحة واحدة.</i></span><span class="wk-go">شوف الشغل</span></button><div class="wk-panel"></div></article><article class="wk" data-k="site" data-src="https://ahmedshaban777-lgtm.github.io/clinic-demo/" data-t="عيادة"><button type="button" class="wk-hit" aria-expanded="false"><span class="wk-im"><img src="samples/clinic.jpg" alt="عيادة" loading="lazy"><span class="wk-tag">من تصميمنا</span></span><span class="wk-b"><b>عيادة</b><i>موقع عيادة.</i><i>الخدمات وحجز المواعيد من غير مكالمات.</i></span><span class="wk-go">شوف الشغل</span></button><div class="wk-panel"></div></article><article class="wk" data-k="site" data-src="https://ahmedshaban777-lgtm.github.io/pharmacy-demo/" data-t="صيدلية"><button type="button" class="wk-hit" aria-expanded="false"><span class="wk-im"><img src="samples/pharmacy.jpg" alt="صيدلية" loading="lazy"><span class="wk-tag">من تصميمنا</span></span><span class="wk-b"><b>صيدلية</b><i>موقع صيدلية.</i><i>أقسام المنتجات وطلب الدليفري.</i></span><span class="wk-go">شوف الشغل</span></button><div class="wk-panel"></div></article><article class="wk" data-k="site" data-src="https://ahmedshaban777-lgtm.github.io/shop-demo/" data-t="متجر أونلاين"><button type="button" class="wk-hit" aria-expanded="false"><span class="wk-im"><img src="samples/shop.jpg" alt="متجر أونلاين" loading="lazy"><span class="wk-tag">من تصميمنا</span></span><span class="wk-b"><b>متجر أونلاين</b><i>متجر إلكترونيات.</i><i>سلة وشراء وشحن ودفع عند الاستلام.</i></span><span class="wk-go">شوف الشغل</span></button><div class="wk-panel"></div></article><article class="wk" data-k="site" data-src="https://ahmedshaban777-lgtm.github.io/nabd-demos/grills/" data-t="منيو مشويات"><button type="button" class="wk-hit" aria-expanded="false"><span class="wk-im"><img src="samples/grills.jpg" alt="منيو مشويات" loading="lazy"><span class="wk-tag">من تصميمنا</span></span><span class="wk-b"><b>منيو مشويات</b><i>منيو مشويات بالأصناف والأسعار.</i><i>وزر الطلب على واتساب.</i></span><span class="wk-go">شوف الشغل</span></button><div class="wk-panel"></div></article><article class="wk" data-k="img" data-src="samples/mascot.png" data-t="شخصية كانافارو"><button type="button" class="wk-hit" aria-expanded="false"><span class="wk-im"><img src="samples/mascot.png" alt="شخصية كانافارو" loading="lazy"><span class="wk-tag">هوية</span></span><span class="wk-b"><b>شخصية كانافارو</b><i>ماسكوت كانافارو، شخصية البراند.</i><i>مرسومة مخصوص على البرتقالي والأسود.</i></span><span class="wk-go">شوف الشغل</span></button><div class="wk-panel"></div></article></div></div>
+</section>
 
 <section class="steps rv">
   <div class="sec-head">
@@ -734,16 +792,24 @@ rvices">الخدمات</a><a class="nav-cta" href="#contact">تواصل معنا
 </section>
 
 <section class="brands rv" id="brands">
-  <div class="brands-head">
-    <h2><i>براندات</i> شرفنا بالتعاون معهم</h2>
-  </div>
-  <div class="brands-row">
-    <img class="b-ald" src="brands/aldowly.png"
- alt="Aldowly" loading="lazy">
-    <img class="b-ms" src="brands/mirror-store-mark.png" alt="Mirror Store" loading="lazy">
-    <img class="b-mw" src="brands/mirror-world.png" alt="Mirror World" loading="lazy">
-    <img class="b-pp b-pp-l" src="brands/performance-peak-dark.png" alt="Performance Peak" loading="lazy">
-    <img class="b-pp b-pp-d" src="brands/performance-peak-white.png" alt="Performance Peak" loading="lazy">
+  <div class="brands-head"><h2><i>براندات</i> شرفنا بالتعاون معهم</h2></div>
+  <div class="brand-rows">
+    <div class="brow"><span class="brow-lab">تسويق وسيو وإعلانات</span>
+      <div class="brow-logos">
+        <a class="bcell b-icon" href="https://aldowly.com" target="_blank" rel="noopener noreferrer" aria-label="الدولي"><img class="b-ald" src="brands/aldowly.png" alt="الدولي" loading="lazy"></a>
+        <a class="bcell" href="https://mirrorstoree.com" target="_blank" rel="noopener noreferrer" aria-label="ميرور ستور"><img class="b-ms" src="brands/mirror-store-mark.png" alt="ميرور ستور" loading="lazy"></a>
+        <a class="bcell" href="https://mirorrworld.com" target="_blank" rel="noopener noreferrer" aria-label="ميرور ورلد"><img class="b-mw" src="brands/mirror-world.png" alt="ميرور ورلد" loading="lazy"></a>
+        <a class="bcell" href="https://performancepeak.ae" target="_blank" rel="noopener noreferrer" aria-label="بيرفورمانس بيك"><img class="b-pp b-pp-l" src="brands/performance-peak-dark.png" alt="بيرفورمانس بيك" loading="lazy"><img class="b-pp b-pp-d" src="brands/performance-peak-white.png" alt="" loading="lazy"></a>
+      </div>
+    </div>
+    <div class="brow"><span class="brow-lab">تعليق صوتي</span>
+      <div class="brow-logos">
+        <span class="bcell"><span class="bplate"><img src="brands/orange-travel.png" alt="أورانج ترافيل" loading="lazy"></span></span>
+        <span class="bcell"><span class="bplate swm-col"><img class="swm" src="brands/saif-mark.svg" alt="" loading="lazy"><span class="bword">السيف الذهبي</span></span></span>
+        <span class="bcell"><span class="bplate"><img src="brands/kawkab.png" alt="كوكب أطفالي" loading="lazy"></span></span>
+        <span class="bcell"><span class="bplate"><span class="bword">ونس</span></span></span>
+      </div>
+    </div>
   </div>
 </section>
 

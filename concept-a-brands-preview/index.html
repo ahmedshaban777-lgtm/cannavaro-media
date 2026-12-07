@@ -325,13 +325,12 @@ html[data-theme="dark"] #themeToggle .ic-moon{display:none}
 html[data-theme="dark"] .brands{background:rgba(255,246,236,.035)}
 .brands-head h2{text-wrap:balance;font-size:clamp(18px,2.6vw,28px);font-weight:900;line-height:1.4}
 .brands-head h2 i{font-style:normal;color:var(--orange)}
-.brand-rows{max-width:1080px;margin:clamp(18px,3.2vh,30px) auto 0;display:flex;flex-direction:column;gap:clamp(12px,2vh,18px)}
-.brow{padding:clamp(12px,2vh,18px) clamp(12px,2.2vw,20px);border:2px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:3px 3px 0 var(--shadow)}
-.brow-lab{display:block;font-size:11px;font-weight:900;color:var(--muted);text-align:center;margin-bottom:10px}
+.brand-rows{max-width:1080px;margin:clamp(18px,3.2vh,30px) auto 0;display:flex;flex-direction:column;gap:clamp(16px,2.8vh,24px)}
+.brow{padding:0;border:0;background:none;box-shadow:none}
+.brow-lab{display:block;font-size:11px;font-weight:900;color:var(--muted);text-align:center;margin-bottom:12px}
 .brow-logos{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;align-items:center}
 @media(min-width:760px){.brow-logos{grid-template-columns:repeat(4,1fr);gap:12px}}
-.bcell{display:flex;align-items:center;justify-content:center;min-height:58px;padding:9px 10px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(244,239,230,.14);text-decoration:none;transition:transform .2s}
-html[data-theme="light"] .bcell{background:rgba(11,11,16,.04);border-color:rgba(11,11,16,.1)}
+.bcell{display:flex;align-items:center;justify-content:center;min-height:58px;padding:9px 10px;border:0;border-radius:0;background:none;text-decoration:none;transition:transform .2s}
 a.bcell:hover{transform:translateY(-2px)}
 .bcell img{max-height:24px;max-width:100%;width:auto;object-fit:contain;display:block}
 .bcell.b-icon img{max-height:30px}
@@ -342,11 +341,10 @@ a.bcell:hover{transform:translateY(-2px)}
 .bcell.b-icon img{max-height:40px}
 .bword{font-size:17px}
 }
-.bplate{display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;padding:7px 9px;background:#fff;border-radius:9px}
-html[data-theme="light"] .bplate{box-shadow:inset 0 0 0 1px rgba(11,11,16,.14)}
+.bplate{display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
 .bplate img{max-height:44px;max-width:100%;width:auto;object-fit:contain;display:block}
-.bplate .bword{color:#15151b;font-size:15px;white-space:nowrap}
-.bplate.swm-col{flex-direction:column;gap:3px;padding:6px 8px}
+.bplate .bword{color:var(--text);font-size:15px;white-space:nowrap}
+.bplate.swm-col{flex-direction:column;gap:3px;padding:0}
 .bplate.swm-col .swm{max-height:26px;max-width:80%;flex:0 0 auto;display:block}
 .bplate.swm-col .bword{font-size:12.5px;line-height:1.1;white-space:nowrap}
 @media(min-width:760px){
@@ -360,9 +358,20 @@ html[data-theme="light"] .bplate{box-shadow:inset 0 0 0 1px rgba(11,11,16,.14)}
 }
 
 .b-pp-d{display:none!important}html[data-theme="dark"] .b-pp-l{display:none!important}html[data-theme="dark"] .b-pp-d{display:block!important}
+.b-oft-d,.b-kwk-d{display:none!important}html[data-theme="dark"] .b-oft,html[data-theme="dark"] .b-kwk{display:none!important}html[data-theme="dark"] .b-oft-d,html[data-theme="dark"] .b-kwk-d{display:block!important}
+html[data-theme="dark"] .swm{filter:brightness(1.6) saturate(1.1)}
 html[data-theme="dark"] .b-ald,html[data-theme="dark"] .b-mw{filter:brightness(0) invert(1);opacity:.94}
 html[data-theme="dark"] .b-ms{filter:brightness(1.1) saturate(1.1)}
 html[data-theme="light"] .b-ms{filter:brightness(.5) saturate(1.5)}
+/* ونس wordmark (preview: A/B/C picker below the rows) */
+.wnas-logo{display:flex;align-items:center;justify-content:center}
+.wnas-svg{display:none;height:32px;width:auto;color:var(--text)}
+.wnas-svg.is-on{display:block}
+@media(min-width:760px){.wnas-svg{height:38px}}
+.wnas-pick{display:flex;align-items:center;justify-content:center;gap:2px;margin-top:clamp(14px,2.6vh,22px)}
+.wnas-pick-lab{font-size:11px;font-weight:900;color:var(--muted);margin-inline-end:8px}
+.wnas-pick button{font:900 13px 'Cairo',sans-serif;color:var(--muted);background:none;border:0;padding:5px 9px;cursor:pointer;opacity:.55;transition:color .2s,opacity .2s}
+.wnas-pick button.is-on{color:var(--orange);opacity:1}
 
 
 
@@ -804,12 +813,19 @@ rvices">الخدمات</a><a class="nav-cta" href="#contact">تواصل معنا
     </div>
     <div class="brow"><span class="brow-lab">تعليق صوتي</span>
       <div class="brow-logos">
-        <span class="bcell"><span class="bplate"><img src="brands/orange-travel.png" alt="أورانج ترافيل" loading="lazy"></span></span>
+        <span class="bcell"><span class="bplate"><img class="b-oft" src="brands/orange-travel.png" alt="أورانج ترافيل" loading="lazy"><img class="b-oft-d" src="brands/orange-travel-dark.png" alt="" loading="lazy"></span></span>
         <span class="bcell"><span class="bplate swm-col"><img class="swm" src="brands/saif-mark.svg" alt="" loading="lazy"><span class="bword">السيف الذهبي</span></span></span>
-        <span class="bcell"><span class="bplate"><img src="brands/kawkab.png" alt="كوكب أطفالي" loading="lazy"></span></span>
-        <span class="bcell"><span class="bplate"><span class="bword">ونس</span></span></span>
+        <span class="bcell"><span class="bplate"><img class="b-kwk" src="brands/kawkab.png" alt="كوكب أطفالي" loading="lazy"><img class="b-kwk-d" src="brands/kawkab-dark.png" alt="" loading="lazy"></span></span>
+        <span class="bcell"><span class="bplate"><span class="wnas-logo" id="wnasLogo"><svg class="wnas-svg is-on" data-v="a" xmlns="http://www.w3.org/2000/svg" viewBox="40 -753 2604 1046" role="img" aria-label="ونس"><path d="M1349.0 0V-188H1450.0V0ZM375.0 248Q277.0 248 201.0 212.0Q125.0 176 82.5 114.0Q40.0 52 40.0 -25Q40.0 -45 42.5 -75.5Q45.0 -106 50.0 -143.5Q55.0 -181 61.0 -222.5Q67.0 -264 73.0 -306L294.0 -278Q284.0 -213 277.5 -162.5Q271.0 -112 267.5 -78.0Q264.0 -44 264.0 -27Q264.0 1 275.0 20.5Q286.0 40 310.5 50.0Q335.0 60 375.0 60Q422.0 60 441.5 48.0Q461.0 36 465.0 18.0Q469.0 0 469.0 -18V-400H693.0V-18Q693.0 59 653.5 119.5Q614.0 180 542.5 214.0Q471.0 248 375.0 248ZM689.0 0 693.0 -188H724.0Q753.0 -188 768.5 -196.5Q784.0 -205 790.5 -234.5Q797.0 -264 797.0 -325V-450H1021.0V-325Q1021.0 -217 988.0 -144.5Q955.0 -72 889.5 -36.0Q824.0 0 724.0 0ZM1056.0 0Q1003.0 0 950.5 -20.0Q898.0 -40 857.0 -76L989.0 -213Q1003.0 -201 1020.5 -194.5Q1038.0 -188 1056.0 -188H1259.0L1125.0 -75V-270Q1125.0 -283 1121.5 -314.5Q1118.0 -346 1112.0 -388.0Q1106.0 -430 1098.0 -474L1319.0 -505Q1326.0 -468 1332.5 -421.5Q1339.0 -375 1344.0 -333.5Q1349.0 -292 1349.0 -270V0ZM1450.0 0V-188Q1455.0 -188 1458.5 -181.5Q1462.0 -175 1464.5 -162.5Q1467.0 -150 1468.5 -133.0Q1470.0 -116 1470.0 -94Q1470.0 -72 1468.5 -55.0Q1467.0 -38 1464.5 -25.5Q1462.0 -13 1458.5 -6.5Q1455.0 0 1450.0 0Z M1395.0 0V-188H1642.0L1496.0 -66V-505H1720.0V0ZM1395.0 0Q1390.0 0 1386.5 -6.5Q1383.0 -13 1380.5 -25.5Q1378.0 -38 1376.5 -55.0Q1375.0 -72 1375.0 -94Q1375.0 -123 1377.5 -144.0Q1380.0 -165 1384.5 -176.5Q1389.0 -188 1395.0 -188ZM1495.0 -600V-753H1721.0V-600Z M1988.0 293Q1946.0 293 1904.0 287.5Q1862.0 282 1819.0 273L1851.0 95Q1897.0 100 1931.0 102.5Q1965.0 105 1988.0 105Q2041.0 105 2063.5 88.0Q2086.0 71 2086.0 33V-336L2108.0 -317H2053.0Q2041.0 -317 2026.0 -314.0Q2011.0 -311 2000.0 -296.0Q1989.0 -281 1989.0 -245Q1989.0 -215 1997.5 -203.0Q2006.0 -191 2020.5 -189.5Q2035.0 -188 2053.0 -188H2086.0V0H2053.0Q1971.0 0 1905.5 -27.5Q1840.0 -55 1802.5 -109.5Q1765.0 -164 1765.0 -245Q1765.0 -326 1802.5 -384.5Q1840.0 -443 1905.5 -474.0Q1971.0 -505 2053.0 -505H2310.0V33Q2310.0 112 2269.0 170.5Q2228.0 229 2155.5 261.0Q2083.0 293 1988.0 293Z" fill="currentColor"/><circle cx="2552" cy="-92" r="92" fill="#FF4D00"/></svg><svg class="wnas-svg" data-v="b" xmlns="http://www.w3.org/2000/svg" viewBox="65 -820 2421 1251" role="img" aria-label="ونس"><path d="M1189.0 0Q1149.0 0 1108.5 -21.0Q1068.0 -42 1035.0 -79Q1004.0 -37 958.5 -18.5Q913.0 0 854.0 0H734.0Q719.0 126 636.5 187.5Q554.0 249 410.0 249H388.0Q337.0 249 294.0 239.5Q251.0 230 216.0 213Q142.0 176 103.5 106.5Q65.0 37 65.0 -56Q65.0 -110 80.5 -165.5Q96.0 -221 123.0 -267H287.0Q272.0 -207 262.5 -153.5Q253.0 -100 253.0 -59Q253.0 5 288.0 48.5Q323.0 92 393.0 92H406.0Q477.0 92 510.5 49.0Q544.0 6 544.0 -67V-424H735.0V-148H805.0Q857.0 -148 877.0 -173.5Q897.0 -199 897.0 -264V-424H1089.0V-247Q1089.0 -234 1088.0 -221.0Q1087.0 -208 1084.0 -194Q1110.0 -169 1130.5 -158.5Q1151.0 -148 1184.0 -148H1247.0V-502H1439.0V-148H1566.0Q1571.0 -148 1571.0 -144V-5Q1571.0 0 1566.0 0Z M1748.0 -650Q1712.0 -650 1690.5 -673.5Q1669.0 -697 1669.0 -735Q1669.0 -775 1689.5 -797.5Q1710.0 -820 1748.0 -820Q1784.0 -820 1805.0 -798.0Q1826.0 -776 1826.0 -735Q1826.0 -695 1804.5 -672.5Q1783.0 -650 1748.0 -650Z M1516.0 0Q1511.0 0 1511.0 -5V-144Q1511.0 -148 1516.0 -148H1636.0V-502H1825.0V0Z M2183.0 253Q2120.0 253 2061.0 235.5Q2002.0 218 1955.0 190L2024.0 58Q2070.0 87 2109.5 97.0Q2149.0 107 2184.0 107Q2240.0 107 2269.5 79.0Q2299.0 51 2299.0 15V0H2242.0Q2100.0 0 2029.5 -65.0Q1959.0 -130 1959.0 -236Q1959.0 -326 2007.5 -385.0Q2056.0 -444 2137.5 -473.0Q2219.0 -502 2318.0 -502H2486.0V-11Q2486.0 111 2409.0 182.0Q2332.0 253 2183.0 253ZM2297.0 -148V-354H2273.0Q2218.0 -354 2183.5 -325.5Q2149.0 -297 2149.0 -247Q2149.0 -198 2175.5 -173.0Q2202.0 -148 2258.0 -148Z" fill="currentColor"/><rect x="65" y="353" width="2421" height="78" rx="39.0" fill="#FF4D00"/></svg><svg class="wnas-svg" data-v="c" xmlns="http://www.w3.org/2000/svg" viewBox="-355 -753 2665 1046" role="img" aria-label="ونس"><path d="M1349.0 0V-188H1450.0V0ZM375.0 248Q277.0 248 201.0 212.0Q125.0 176 82.5 114.0Q40.0 52 40.0 -25Q40.0 -45 42.5 -75.5Q45.0 -106 50.0 -143.5Q55.0 -181 61.0 -222.5Q67.0 -264 73.0 -306L294.0 -278Q284.0 -213 277.5 -162.5Q271.0 -112 267.5 -78.0Q264.0 -44 264.0 -27Q264.0 1 275.0 20.5Q286.0 40 310.5 50.0Q335.0 60 375.0 60Q422.0 60 441.5 48.0Q461.0 36 465.0 18.0Q469.0 0 469.0 -18V-400H693.0V-18Q693.0 59 653.5 119.5Q614.0 180 542.5 214.0Q471.0 248 375.0 248ZM689.0 0 693.0 -188H724.0Q753.0 -188 768.5 -196.5Q784.0 -205 790.5 -234.5Q797.0 -264 797.0 -325V-450H1021.0V-325Q1021.0 -217 988.0 -144.5Q955.0 -72 889.5 -36.0Q824.0 0 724.0 0ZM1056.0 0Q1003.0 0 950.5 -20.0Q898.0 -40 857.0 -76L989.0 -213Q1003.0 -201 1020.5 -194.5Q1038.0 -188 1056.0 -188H1259.0L1125.0 -75V-270Q1125.0 -283 1121.5 -314.5Q1118.0 -346 1112.0 -388.0Q1106.0 -430 1098.0 -474L1319.0 -505Q1326.0 -468 1332.5 -421.5Q1339.0 -375 1344.0 -333.5Q1349.0 -292 1349.0 -270V0ZM1450.0 0V-188Q1455.0 -188 1458.5 -181.5Q1462.0 -175 1464.5 -162.5Q1467.0 -150 1468.5 -133.0Q1470.0 -116 1470.0 -94Q1470.0 -72 1468.5 -55.0Q1467.0 -38 1464.5 -25.5Q1462.0 -13 1458.5 -6.5Q1455.0 0 1450.0 0Z M1395.0 0V-188H1642.0L1496.0 -66V-505H1720.0V0ZM1395.0 0Q1390.0 0 1386.5 -6.5Q1383.0 -13 1380.5 -25.5Q1378.0 -38 1376.5 -55.0Q1375.0 -72 1375.0 -94Q1375.0 -123 1377.5 -144.0Q1380.0 -165 1384.5 -176.5Q1389.0 -188 1395.0 -188ZM1495.0 -600V-753H1721.0V-600Z M1988.0 293Q1946.0 293 1904.0 287.5Q1862.0 282 1819.0 273L1851.0 95Q1897.0 100 1931.0 102.5Q1965.0 105 1988.0 105Q2041.0 105 2063.5 88.0Q2086.0 71 2086.0 33V-336L2108.0 -317H2053.0Q2041.0 -317 2026.0 -314.0Q2011.0 -311 2000.0 -296.0Q1989.0 -281 1989.0 -245Q1989.0 -215 1997.5 -203.0Q2006.0 -191 2020.5 -189.5Q2035.0 -188 2053.0 -188H2086.0V0H2053.0Q1971.0 0 1905.5 -27.5Q1840.0 -55 1802.5 -109.5Q1765.0 -164 1765.0 -245Q1765.0 -326 1802.5 -384.5Q1840.0 -443 1905.5 -474.0Q1971.0 -505 2053.0 -505H2310.0V33Q2310.0 112 2269.0 170.5Q2228.0 229 2155.5 261.0Q2083.0 293 1988.0 293Z" fill="currentColor"/><path d="M-64 -121A132 132 0 0 1 -64 -339" fill="none" stroke="#FF4D00" stroke-width="50" stroke-linecap="round" opacity="1.00"/><path d="M-122 -34A236 236 0 0 1 -122 -426" fill="none" stroke="#FF4D00" stroke-width="50" stroke-linecap="round" opacity="0.74"/><path d="M-180 52A340 340 0 0 1 -180 -512" fill="none" stroke="#FF4D00" stroke-width="50" stroke-linecap="round" opacity="0.48"/></svg></span></span></span>
       </div>
     </div>
+  </div>
+  <!-- PREVIEW ONLY: shape picker for the ونس wordmark, removed before publish -->
+  <div class="wnas-pick" role="group" aria-label="شكل لوجو ونس">
+    <span class="wnas-pick-lab">لوجو ونس — اختار شكل</span>
+    <button type="button" data-v="a" class="is-on" aria-label="شكل A">A</button>
+    <button type="button" data-v="b" aria-label="شكل B">B</button>
+    <button type="button" data-v="c" aria-label="شكل C">C</button>
   </div>
 </section>
 
@@ -855,6 +871,9 @@ if(document.fonts&&document.fonts.ready){document.fonts.ready.then(()=>document.
 const toTop=document.getElementById('toTop');
 addEventListener('scroll',()=>toTop.classList.toggle('show',scrollY>500),{passive:true});
 toTop.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+</script>
+<script>
+(function(){var box=document.getElementById('wnasLogo');if(!box)return;var btns=Array.prototype.slice.call(document.querySelectorAll('.wnas-pick button'));function pick(v){Array.prototype.forEach.call(box.querySelectorAll('.wnas-svg'),function(s){s.classList.toggle('is-on',s.getAttribute('data-v')===v)});btns.forEach(function(b){b.classList.toggle('is-on',b.getAttribute('data-v')===v)})}btns.forEach(function(b){b.addEventListener('click',function(){pick(b.getAttribute('data-v'))})})})();
 </script>
 </body>
 </html>

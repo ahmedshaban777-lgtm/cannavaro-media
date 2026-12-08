@@ -642,6 +642,17 @@ const BRANDS=[
     ring.appendChild(c);
     dotsEl.appendChild(document.createElement('i'));
   });
+  /* ضمان: خلية ونس تبقى اللوجو الـSVG جوه الصفحة، ومفيش أي صورة مكسورة في أي خلية */
+  [...ring.children].forEach((c,i)=>{
+    if(BRANDS[i]&&BRANDS[i].wanas){
+      const logo=WANAS_LOGO?'<img class="wnas-img" src="'+WANAS_LOGO+'" alt="ونس" loading="lazy">':wanasSvg();
+      if(logo&&c.querySelector('img')&&!c.querySelector('svg')){c.innerHTML=logo;c.dataset.wnasFixed='1';}
+    }
+    c.querySelectorAll('img').forEach(im=>{
+      const src=im.getAttribute('src')||'';
+      if(!src||src==='undefined'||src==='null'||/\/undefined$/.test(src)){im.remove();}
+    });
+  });
   makeWheel({scene,ring,dotsEl,cells:[...ring.children],step,radiusVar:'--r',autoMs:4500,
     onFront(fi){
       wname.innerHTML='<span>'+BRANDS[fi].name+'</span>';

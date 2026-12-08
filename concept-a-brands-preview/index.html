@@ -342,9 +342,13 @@ html[data-theme="light"] .wcell img.b-ms{filter:brightness(.5) saturate(1.5)}
 .wcell .swm-wrap{display:flex;flex-direction:column;align-items:center;gap:2px;opacity:.45;transition:opacity .3s}
 .wcell.is-front .swm-wrap{opacity:1}
 .wcell .swm-wrap img{opacity:1;max-height:32px}
+.wcell .swm-wrap svg{height:32px;width:auto;display:block}
 .wcell .swm-wrap span{font-size:11px;font-weight:900;white-space:nowrap}
 html[data-theme="dark"] .wcell .swm-wrap img{filter:brightness(1.6) saturate(1.1)}
+html[data-theme="dark"] .wcell .swm-wrap svg{filter:brightness(1.6) saturate(1.1)}
 .wcell .wnas-svg{height:28px;width:auto;color:var(--text);opacity:.45;transition:opacity .3s}
+.wcell .wnas-img{max-height:28px;max-width:84%;width:auto;object-fit:contain;opacity:.45;transition:opacity .3s}
+.wcell.is-front .wnas-img{opacity:1}
 .wcell.is-front .wnas-svg{opacity:1}
 .wname{text-align:center;font-size:15px;font-weight:900;margin-top:6px;min-height:24px}
 .wname span{color:var(--orange)}
@@ -359,8 +363,10 @@ html[data-theme="dark"] .wcell .swm-wrap img{filter:brightness(1.6) saturate(1.1
  .ring{width:238px;height:100px;margin-left:-119px;margin-top:-50px;--r:320px}
  .wcell img{max-height:68px}
  .wcell .swm-wrap img{max-height:48px}
+ .wcell .swm-wrap svg{height:48px;width:auto}
  .wcell .swm-wrap span{font-size:14px}
  .wcell .wnas-svg{height:44px}
+ .wcell .wnas-img{max-height:44px}
  .wname{font-size:19px;margin-top:10px}
  .wn-cat{font-size:12.5px}
 }
@@ -437,6 +443,7 @@ html:not([data-theme="dark"]) .hero-bg path:nth-of-type(4){stroke:rgba(255,110,1
 .wk-im.is-audio img.cover{width:auto;height:70%;max-width:76%;object-fit:contain;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);filter:drop-shadow(0 10px 24px rgba(0,0,0,.6))}
 .wk-im.is-audio .cover-svg{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);height:34%;display:flex;align-items:center}
 .wk-im.is-audio .cover-svg svg{height:100%;width:auto;fill:#F4EFE6;display:block}
+.wk-im.is-audio .cover-svg img{height:100%;width:auto;object-fit:contain;display:block}
 .wk-grid .wk-im.is-video{aspect-ratio:16/9}
 .wk-im.is-video img{object-fit:cover}
 .wk-tag{position:absolute;top:10px;left:10px;background:rgba(11,11,16,.86);color:#F4EFE6;font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;border:1px solid rgba(244,239,230,.3)}
@@ -515,7 +522,9 @@ addEventListener('keydown',e=>{if(e.key==='Escape')closeAll(null)});
 /* ============ محرك العجلة (مشترك بين البراندات والعينات) ============ */
 function makeWheel(o){
   const {scene,ring,dotsEl,cells,step,radiusVar,onFront}=o;
-  const N=cells.length, DRAG_SPEED=0.32, EASE=0.085;
+  const N=cells.length, DRAG_SPEED=0.32;
+  const reduceMq=matchMedia('(prefers-reduced-motion: reduce)');
+  const EASE=reduceMq.matches?0.055:0.085;
   let angle=0,target=0,drag=null,frontIdx=-1,suppress=false;
   function tick(){
     if(!drag)target=Math.round(target/step)*step;
@@ -531,23 +540,32 @@ function makeWheel(o){
     requestAnimationFrame(tick);
   }
   requestAnimationFrame(tick);
-  const AUTO_MS=o.autoMs||0, reduce=matchMedia('(prefers-reduced-motion: reduce)');
-  let hover=false,lastTouch=0,visible=false;
+  const AUTO_MS=o.autoMs||0;
+  const gapNow=()=>reduceMq.matches?Math.round(AUTO_MS*1.4):AUTO_MS;
+  let hover=false,visible=false,nextDue=0;
+  const arm=ms=>{nextDue=performance.now()+ms};
+  arm(2000);
   if(AUTO_MS){
     if('IntersectionObserver' in window){
-      new IntersectionObserver(es=>{visible=es[0].isIntersecting},{threshold:.3}).observe(scene);
+      new IntersectionObserver(es=>{
+        const was=visible; visible=es[0].isIntersecting;
+        if(visible&&!was)arm(2000);
+      },{threshold:0,rootMargin:'0px 0px -8% 0px'}).observe(scene);
     }else{visible=true}
     setInterval(()=>{
-      if(!visible||hover||drag||document.hidden||reduce.matches)return;
-      if(performance.now()-lastTouch<AUTO_MS)return;
+      if(!visible||hover||drag||document.hidden)return;
+      const now=performance.now();
+      if(now<nextDue)return;
       target-=step;
-    },AUTO_MS);
+      arm(gapNow());
+    },600);
   }
-  scene.addEventListener('pointerenter',()=>{hover=true});
-  scene.addEventListener('pointerleave',()=>{hover=false});
+  scene.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')hover=true});
+  scene.addEventListener('pointerleave',()=>{hover=false;arm(2000)});
+  scene.addEventListener('pointercancel',()=>{hover=false;arm(2000)});
   scene.addEventListener('pointerdown',e=>{
     try{scene.setPointerCapture(e.pointerId)}catch(_){}
-    lastTouch=performance.now();
+    arm(2000);
     drag={startX:e.clientX,startAngle:angle,moved:false,vel:0,lastA:angle,lastT:performance.now()};
   });
   scene.addEventListener('pointermove',e=>{
@@ -561,7 +579,7 @@ function makeWheel(o){
     angle=target=na;
   });
   function endDrag(){
-    lastTouch=performance.now();
+    arm(2000);
     if(drag){
       if(drag.moved){suppress=true;setTimeout(()=>{suppress=false},60)}
       const v=Math.max(-2.2,Math.min(2.2,drag.vel));
@@ -576,10 +594,24 @@ function makeWheel(o){
   scene.addEventListener('pointerleave',()=>{if(drag)endDrag()});
   cells.forEach((c,i)=>c.addEventListener('click',()=>{
     if(suppress)return;
-    lastTouch=performance.now();
+    arm(2000);
     if(i===frontIdx&&o.onCellClick){o.onCellClick(i);return}
     target=-i*step;
   }));
+}
+
+/* ============ بديل لوجو ونس ============
+   WANAS_LOGO: مسار صورة اللوجو الجديد (مثال 'brands/wanas-logo.png'). فاضية = الوردمارك الحالي.
+   WANAS_ARCS: false = شيل الأقواس البرتقالية اللي جنب الوردمارك. */
+const SAIF_SVG=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 289 152" role="img"><path fill="#63473b" fill-rule="evenodd" d="M241.33 3.00L243.67 3.00L245.00 4.33L245.00 11.67L243.67 13.00L238.00 14.00L241.00 17.00L236.33 18.00L233.00 20.33L233.00 25.67L234.33 27.00L236.67 27.00L246.00 22.00L247.00 23.33L247.00 30.67L237.00 35.00L237.00 36.00L239.00 36.00L237.67 38.00L235.00 37.00L237.00 45.67L239.00 48.33L239.00 50.67L237.00 51.00L237.00 53.00L235.33 53.00L233.67 55.00L232.00 54.67L232.00 51.33L228.00 42.67L228.00 38.33L227.00 37.67L227.00 33.33L225.00 27.67L225.00 22.33L226.00 21.00L224.67 22.00L222.00 21.67L222.00 15.33L226.33 11.00L234.67 7.00L236.33 5.00L239.67 5.00Z M237.67 15.67L235.00 15.33L235.00 17.00Z M206.00 19.00L208.00 20.33L209.00 25.67L211.00 27.33L212.00 33.67L217.00 45.67L219.00 47.33L220.00 50.67L225.00 54.33L225.00 56.67L222.67 59.00L219.33 60.00L214.00 52.67L214.00 51.00L211.67 50.00L204.00 51.00L204.00 53.00L203.00 53.33L204.00 56.67L202.00 60.33L201.00 68.67L198.67 70.00L196.00 68.67L194.00 61.33L200.00 46.67L199.00 25.33L201.33 23.00L203.00 23.00L203.00 21.33Z M176.33 33.00L182.67 33.00L184.67 34.00L185.00 40.67L181.67 43.00L179.33 43.00L178.67 42.00L174.00 43.00L175.00 45.67L172.33 46.00L170.00 49.00L187.00 55.00L187.00 56.67L189.00 58.33L189.00 62.67L190.00 63.33L185.00 77.00L176.67 81.00L168.33 81.00L167.00 79.67L167.33 72.00L169.33 71.00L175.67 71.00L176.00 72.00L177.33 71.00L182.67 71.00L185.00 67.67L184.67 64.00L180.33 63.00L180.00 62.00L177.33 63.00L174.67 61.00L171.33 61.00L168.67 59.00L166.33 59.00L163.00 54.67L163.00 45.33L165.00 40.33L170.33 35.00Z M288.33 37.00L289.00 49.00L283.33 49.00L277.67 53.00L275.33 53.00L270.67 56.00L268.33 56.00L264.67 59.00L255.33 62.00L253.67 64.00L242.33 69.00L240.67 71.00L238.33 71.00L232.67 75.00L223.33 79.00L216.67 84.00L214.33 84.00L203.67 90.00L201.33 90.00L197.67 93.00L195.33 93.00L189.67 97.00L185.33 98.00L182.00 100.33L183.00 103.00L180.00 106.33L181.33 109.00L182.67 109.00L185.33 105.00L192.67 105.00L194.67 104.00L195.33 105.00L208.67 105.00L209.33 106.00L232.67 109.00L235.33 111.00L237.67 111.00L241.00 108.67L241.00 106.33L246.00 100.67L249.00 94.33L257.00 84.67L257.00 83.33L262.00 78.67L262.00 77.00L264.00 77.00L264.00 75.33L267.00 74.00L269.00 69.00L270.67 69.00L271.00 67.00L272.67 67.00L275.33 63.00L277.00 63.00L274.00 66.33L274.00 67.67L275.67 68.00L279.00 64.67L279.00 63.00L281.00 63.00L281.00 61.00L284.00 59.67L284.00 58.00L285.67 58.00L287.33 55.00L289.00 55.00L289.00 59.00L288.00 59.00L289.00 61.00L287.00 61.33L287.00 62.67L278.00 73.33L276.00 78.67L269.00 86.33L267.00 90.67L264.00 93.33L264.00 94.67L261.00 97.33L261.00 98.67L258.00 101.33L257.00 104.67L253.00 109.33L253.00 111.67L254.33 113.00L261.67 113.00L262.33 114.00L266.67 113.00L269.00 116.67L262.67 121.00L246.33 120.00L239.00 132.33L236.00 143.67L232.67 148.00L225.33 148.00L224.67 149.00L215.33 148.00L210.67 143.00L209.00 143.00L209.00 141.00L207.33 141.00L204.00 137.67L204.00 136.00L201.00 134.67L201.00 133.00L196.33 131.00L188.67 123.00L183.33 120.00L181.67 117.00L179.33 117.00L179.00 115.00L177.00 115.00L177.00 113.00L173.33 112.00L170.67 109.00L167.33 109.00L161.67 105.00L159.33 105.00L154.67 109.00L152.33 109.00L149.67 112.00L147.33 112.00L147.00 114.00L134.67 120.00L129.33 121.00L127.67 123.00L125.33 123.00L121.67 125.00L117.33 125.00L113.67 127.00L110.00 127.00L110.00 128.00L112.67 128.00L113.00 129.67L108.33 130.00L107.67 131.00L105.00 131.00L105.00 130.00L106.67 130.00L108.00 128.00L105.33 128.00L104.67 129.00L94.33 129.00L93.67 130.00L60.33 130.00L59.67 129.00L45.33 128.00L44.67 127.00L33.33 126.00L24.67 122.00L13.33 120.00L9.67 117.00L6.33 117.00L3.00 113.67L3.00 111.33L5.33 109.00L10.67 107.00L17.33 102.00L27.67 99.00L29.33 97.00L32.67 97.00L41.33 93.00L45.67 93.00L57.33 89.00L64.67 89.00L65.33 88.00L77.67 87.00L78.33 86.00L96.67 86.00L97.00 85.00L98.33 86.00L111.67 86.00L112.33 87.00L124.67 88.00L125.00 90.67L100.67 104.00L96.00 103.00L99.00 98.67L97.67 96.00L62.33 96.00L61.67 97.00L53.33 97.00L52.67 98.00L41.33 99.00L38.67 101.00L26.33 104.00L23.00 106.00L23.00 107.00L27.00 107.00L25.00 109.00L39.33 114.00L43.67 114.00L49.33 116.00L72.67 117.00L73.33 118.00L88.67 118.00L89.33 117.00L98.67 117.00L99.33 116.00L112.67 115.00L113.33 114.00L131.67 110.00L136.00 107.00L138.00 108.00L139.33 106.00L141.67 106.00L144.33 104.00L147.67 104.00L160.33 97.00L162.67 97.00L168.33 94.00L169.67 94.00L170.00 95.67L165.33 98.00L165.00 99.67L171.67 101.00L177.33 95.00L186.67 92.00L189.33 89.00L191.67 89.00L194.33 86.00L201.67 83.00L207.33 78.00L213.67 76.00L219.67 73.00L221.33 71.00L233.33 65.00L235.67 65.00L237.33 63.00L252.67 56.00L252.67 54.00L249.33 54.00L246.67 57.00L244.33 57.00L241.67 59.00L239.33 59.00L238.00 57.00L244.67 55.00L248.33 52.00L250.67 52.00L253.33 50.00L258.67 49.00L265.33 45.00L268.67 45.00L273.33 42.00L280.67 41.00L282.33 39.00Z M172.67 44.67L173.00 44.00L171.00 44.00L171.00 45.00L169.00 45.00L169.00 46.00Z M207.33 45.00L209.00 45.00L209.00 44.00L207.00 41.67L206.00 37.00L205.00 37.00L204.00 39.33L204.00 45.67Z M131.33 53.00L134.00 53.33L134.00 56.67L133.00 57.33L133.00 70.67L134.00 71.33L134.00 76.67L136.00 82.33L136.00 87.67L140.67 87.00L142.33 85.00L144.67 85.00L147.33 83.00L150.67 83.00L152.00 84.33L152.00 90.67L150.67 92.00L145.33 93.00L135.33 98.00L133.67 100.00L131.00 99.67L130.00 91.33L125.00 76.67L125.00 69.33L124.00 68.67L123.00 61.33L128.33 55.00Z M254.00 54.00L257.00 54.00L257.00 53.00Z M274.00 70.00L275.00 70.00L275.00 69.00Z M272.00 71.00L273.00 71.00L272.67 69.00Z M190.00 94.00L191.00 94.00L191.00 93.00Z M190.00 110.67L199.67 117.00L202.33 120.00L203.67 120.00L215.33 131.00L220.33 134.00L224.67 134.00L228.00 129.00L231.67 131.00L236.00 124.67L235.67 122.00L233.00 123.00L233.67 116.00L228.33 116.00L227.67 115.00L222.33 115.00L216.67 113.00L206.33 112.00L198.67 109.00L193.00 109.00L193.00 107.00L190.00 108.33Z M241.00 113.00L242.00 113.00L242.00 112.00Z"/></svg>`;
+const WANAS_LOGO='';
+const WANAS_ARCS=true;
+function wanasSvg(){
+  const src=document.querySelector('#wnasSource svg');
+  if(!src)return '';
+  let out=src.outerHTML.replace('<svg','<svg class="wnas-svg"');
+  if(!WANAS_ARCS)out=out.replace(/<path[^>]*stroke="#FF4D00"[^>]*><\/path>/g,'');
+  return out;
 }
 
 /* ============ 1) عجلة البراندات ============ */
@@ -587,7 +619,7 @@ const BRANDS=[
  {name:'الدولي',img:'brands/aldowly.png',cls:'b-ald',cat:'تسويق وسيو وإعلانات'},
  {name:'ميرور ستور',img:'brands/mirror-store-mark.png',cls:'b-ms',cat:'تسويق وسيو وإعلانات'},
  {name:'ميرور وورلد',img:'brands/mirror-world.png',cls:'b-mw',cat:'تسويق وسيو وإعلانات'},
- {name:'بيرفورمانس بيك',img:'brands/performance-peak-white.png',cls:'b-pp',alt:'brands/performance-peak-dark.png',cat:'تسويق وسيو وإعلانات'},
+ {name:'بيرفورمانس بيك',img:'brands/performance-peak-dark.png',cls:'b-pp',alt:'brands/performance-peak-white.png',cat:'تسويق وسيو وإعلانات'},
  {name:'أورانج ترافيل',img:'brands/orange-travel.png',alt:'brands/orange-travel-dark.png',cat:'تعليق صوتي'},
  {name:'السيف الذهبي',mark:'brands/saif-mark.svg',cat:'تعليق صوتي'},
  {name:'كوكب أطفالي',img:'brands/kawkab.png',alt:'brands/kawkab-dark.png',cat:'تعليق صوتي'},
@@ -603,9 +635,10 @@ const BRANDS=[
     const c=document.createElement('div');
     c.className='wcell'+(b.alt?' dual':'');
     c.style.transform='rotateY('+(i*step)+'deg) translateZ(var(--r))';
-    if(b.wnas){c.innerHTML=svgSrc?svgSrc.outerHTML.replace('<svg','<svg class="wnas-svg"'):'';}
-    else if(b.mark){c.innerHTML='<span class="swm-wrap"><img src="'+b.mark+'" alt="'+b.name+'"><span>'+b.name+'</span></span>';}
+    if(b.wnas){c.innerHTML=WANAS_LOGO?'<img class="wnas-img" src="'+WANAS_LOGO+'" alt="ونس" loading="lazy">':wanasSvg();}
+    else if(b.mark){c.innerHTML='<span class="swm-wrap">'+SAIF_SVG+'<span>'+b.name+'</span></span>';}
     else{c.innerHTML='<img class="'+(b.cls||'')+' lt" src="'+b.img+'" alt="'+b.name+'" loading="lazy">'+(b.alt?'<img class="'+(b.cls||'')+' alt" src="'+b.alt+'" alt="" loading="lazy">':'');}
+    c.querySelectorAll('img').forEach(im=>im.addEventListener('error',()=>{im.style.display='none'}));
     ring.appendChild(c);
     dotsEl.appendChild(document.createElement('i'));
   });
@@ -615,6 +648,12 @@ const BRANDS=[
       wcat.textContent=BRANDS[fi].cat;
     }});
 })();
+
+/* ============ غلاف ونس في كارت الصوت ============ */
+document.querySelectorAll('.wk-im.is-audio .cover-svg').forEach(el=>{
+  if(WANAS_LOGO){el.innerHTML='<img src="'+WANAS_LOGO+'" alt="ونس">';}
+  else if(!WANAS_ARCS){el.querySelectorAll('path[stroke="#FF4D00"]').forEach(x=>x.remove());}
+});
 
 /* ============ 2) العينات: شبكة كبيرة، والدوس بيفتح الشغل جوه الكارت ============ */
 document.querySelectorAll('.wk-grid .wk').forEach(card=>{

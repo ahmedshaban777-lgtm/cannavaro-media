@@ -421,33 +421,15 @@ html:not([data-theme="dark"]) .hero-bg path:nth-of-type(4){stroke:rgba(255,110,1
 .wgroup-head .wg-dot{width:9px;height:9px;border-radius:50%;background:var(--orange);flex:0 0 auto;box-shadow:0 0 0 4px rgba(255,77,0,.16)}
 .wgroup-head h3{font-size:clamp(18px,2.4vw,22px);font-weight:900;line-height:1.35;margin:0}
 .wgroup-head .wg-n{font-size:12px;font-weight:800;color:var(--muted);margin-inline-start:auto;white-space:nowrap}
-.swheel{margin:10px auto 0;max-width:920px}
-.bigscene{position:relative;overflow:hidden;padding:6px 0;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
-.bigscene:active{cursor:grabbing}
-.bigtrack{position:relative;display:flex;gap:16px;align-items:center;will-change:transform}
-.bigcell{position:relative;flex:0 0 auto;width:74%;max-width:400px;border-radius:16px;overflow:hidden;border:2px solid var(--line);background:#0b0b10;opacity:.45;transform:scale(.9);transition:opacity .45s,transform .45s,box-shadow .45s;cursor:pointer}
-.bigcell.is-on{opacity:1;transform:scale(1);box-shadow:0 14px 32px rgba(0,0,0,.45)}
-.bigcell img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;display:block}
-.bigcell .btag{position:absolute;top:8px;right:8px;font-size:10px;font-weight:900;color:#141414;background:var(--orange);border-radius:999px;padding:3px 9px;pointer-events:none}
-.bigcell .btag.design{background:var(--lav)}
-@media(min-width:760px){.bigcell{width:46%;max-width:520px}}
-.dots2{display:flex;justify-content:center;gap:6px;margin-top:14px;flex-wrap:wrap}
-.dots2 i{width:6px;height:6px;border-radius:50%;background:var(--muted);opacity:.35;transition:opacity .2s,transform .2s}
-.dots2 i.on{opacity:1;transform:scale(1.35);background:var(--orange)}
-.stage2{display:block;padding:14px 0 0;overflow:visible}
-.wk{display:none;flex-direction:column;width:100%;background:var(--surface);border:2px solid var(--line);border-radius:18px;box-shadow:4px 4px 0 var(--shadow);overflow:hidden;transition:box-shadow .2s}
-.stage2 .wk.is-sel{display:flex}
-.stage2 .wk-im{display:none}
+.wk-grid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:6px}
+@media(min-width:700px){.wk-grid{grid-template-columns:repeat(2,1fr)}}
+.wk{display:flex;flex-direction:column;width:100%;background:var(--surface);border:2px solid var(--line);border-radius:18px;box-shadow:4px 4px 0 var(--shadow);overflow:hidden;transition:box-shadow .2s}
 .wk.open{box-shadow:6px 6px 0 var(--shadow)}
-.st-tag{align-self:flex-start;font-size:10.5px;font-weight:900;color:#141414;background:var(--orange);border-radius:999px;padding:3px 9px;margin:2px 6px 8px}
-.st-tag.design{background:var(--lav)}
-@media(min-width:760px){
- .stage2 .wk.is-sel{max-width:720px;margin:0 auto}
-}
 .wk-hit{display:flex;flex:1;flex-direction:column;gap:10px;width:100%;font:inherit;text-align:right;color:var(--text);background:none;border:0;padding:10px;cursor:pointer}
 .wk-hit:focus-visible{outline:3px solid var(--orange);outline-offset:-3px;border-radius:16px}
 .wk-im{position:relative;display:block;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:#101018}
 .wk-im img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.wk-grid .wk-im{aspect-ratio:4/3}
 .wk[data-k=img] .wk-im img{object-fit:contain;padding:14px;background:#0e0e14}
 .wk-play{position:absolute;inset:auto auto 10px 10px;width:38px;height:38px;border-radius:50%;background:var(--orange);color:#141414;display:flex;align-items:center;justify-content:center;font-size:14px;border:2px solid #141414}
 .wk-tag{position:absolute;top:10px;left:10px;background:rgba(11,11,16,.86);color:#F4EFE6;font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;border:1px solid rgba(244,239,230,.3)}
@@ -610,104 +592,12 @@ const BRANDS=[
     }});
 })();
 
-/* ============ 2) العينات: عجلة أفقية بصور كبيرة + حركة تلقائية خفيفة ============ */
-const REDUCE_MOTION=matchMedia('(prefers-reduced-motion: reduce)').matches;
-document.querySelectorAll('.wk-grid').forEach(grid=>{
-  const cards=[...grid.children];
-  if(!cards.length)return;
-  const wrap=document.createElement('div');
-  wrap.className='swheel';
-  wrap.innerHTML='<div class="bigscene"><div class="bigtrack"></div></div><div class="dots2"></div>';
-  grid.insertAdjacentElement('beforebegin',wrap);
-  grid.classList.add('stage2');
-  const scene=wrap.querySelector('.bigscene'), track=wrap.querySelector('.bigtrack'), dotsEl=wrap.querySelector('.dots2');
-  cards.forEach(card=>{
-    const img=card.querySelector('.wk-im img');
-    const tagEl=card.querySelector('.wk-tag');
-    const isDesign=tagEl&&tagEl.textContent.indexOf('من تصميمنا')>=0;
-    const cell=document.createElement('div');
-    cell.className='bigcell';
-    cell.innerHTML='<img src="'+(img?img.getAttribute('src'):'')+'" alt="" loading="lazy">'+
-      (tagEl?'<span class="btag'+(isDesign?' design':'')+'">'+tagEl.textContent+'</span>':'');
-    track.appendChild(cell);
-    dotsEl.appendChild(document.createElement('i'));
-    const a=document.createElement('a');
-    a.className='wk-ext';a.href=card.dataset.src;a.target='_blank';a.rel='noopener';
-    a.textContent='افتح في تاب ↗';
-    card.querySelector('.wk-panel').insertAdjacentElement('beforebegin',a);
-  });
-  const cells=[...track.children], N=cells.length;
-  let idx=0, offsets=[], drag=null, suppress=false, hovering=false, timer=null, resume=null, visible=false;
-
-  function measure(){
-    offsets=cells.map(c=>(scene.clientWidth/2)-(c.offsetLeft+c.offsetWidth/2));
-  }
-  function apply(dx,animate){
-    track.style.transition=animate?'transform .55s cubic-bezier(.22,.7,.3,1)':'none';
-    track.style.transform='translateX('+dx+'px)';
-  }
-  function setIdx(i,animate){
-    idx=((i%N)+N)%N;
-    if(!offsets.length)measure();
-    apply(offsets[idx],animate!==false);
-    cells.forEach((c,j)=>c.classList.toggle('is-on',j===idx));
-    [...dotsEl.children].forEach((d,j)=>d.classList.toggle('on',j===idx));
-    cards.forEach((c,j)=>{
-      if(j!==idx&&c.classList.contains('open')){const b=c.querySelector('.wk-hit');if(b)b.click();}
-      c.classList.toggle('is-sel',j===idx);
-    });
-  }
-  function tick(){
-    if(REDUCE_MOTION)return;
-    clearInterval(timer);
-    timer=setInterval(()=>{
-      if(!visible||hovering||document.hidden||document.querySelector('.stage2 .wk.open'))return;
-      setIdx(idx+1);
-    },4200);
-  }
-  scene.addEventListener('pointerenter',()=>{hovering=true});
-  scene.addEventListener('pointerleave',()=>{hovering=false});
-  scene.addEventListener('pointerdown',e=>{
-    hovering=true;
-    try{scene.setPointerCapture(e.pointerId)}catch(_){}
-    if(!offsets.length)measure();
-    drag={x:e.clientX,base:offsets[idx],cur:0,moved:false};
-    apply(drag.base,false);
-  });
-  scene.addEventListener('pointermove',e=>{
-    if(!drag)return;
-    drag.cur=e.clientX-drag.x;
-    if(Math.abs(drag.cur)>4)drag.moved=true;
-    apply(drag.base+drag.cur,false);
-  });
-  function endDrag(){
-    if(!drag)return;
-    const d=drag.cur||0;
-    const th=Math.min(80,cells[idx].offsetWidth*0.25);
-    if(d>th)setIdx(idx+1);
-    else if(d<-th)setIdx(idx-1);
-    else setIdx(idx);
-    if(drag.moved){suppress=true;setTimeout(()=>{suppress=false},60)}
-    drag=null;
-    clearTimeout(resume);
-    resume=setTimeout(()=>{hovering=false},2500);
-  }
-  scene.addEventListener('pointerup',endDrag);
-  scene.addEventListener('pointercancel',endDrag);
-  cells.forEach((c,i)=>c.addEventListener('click',()=>{
-    if(suppress)return;
-    if(i===idx){const b=cards[i].querySelector('.wk-hit');if(b)b.click();return}
-    setIdx(i);
-  }));
-  addEventListener('resize',()=>{measure();setIdx(idx,false)});
-  const hint=document.createElement('p');
-  hint.className='wheel-hint';
-  hint.textContent='اسحب، ودوس على العينة تشوفها جوه الصفحة';
-  wrap.insertAdjacentElement('afterend',hint);
-  if('IntersectionObserver' in window){
-    new IntersectionObserver(es=>{visible=es[0].isIntersecting},{threshold:.25}).observe(wrap);
-  }else{visible=true}
-  requestAnimationFrame(()=>{measure();setIdx(0,false);tick()});
+/* ============ 2) العينات: شبكة كبيرة، والدوس بيفتح الشغل جوه الكارت ============ */
+document.querySelectorAll('.wk-grid .wk').forEach(card=>{
+  const a=document.createElement('a');
+  a.className='wk-ext';a.href=card.dataset.src;a.target='_blank';a.rel='noopener';
+  a.textContent='\u0627\u0641\u062a\u062d \u0641\u064a \u062a\u0627\u0628 \u2197';
+  card.querySelector('.wk-panel').insertAdjacentElement('beforebegin',a);
 });
 });
 </script>
